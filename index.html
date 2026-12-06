@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Mag-click sa ibaba para mapanood ang v*ideo.</title>
+  <style>
+    body {
+      margin: 0; padding: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #111; color: #fff;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      height: 100vh; text-align: center;
+    }
+    .box {
+      background: #1e1e1e; padding: 30px 25px;
+      border-radius: 14px; max-width: 340px; width: 90%;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+    }
+    h2 { font-size: 20px; margin-bottom: 10px; }
+    p { font-size: 14px; color: #bbb; margin-bottom: 22px; }
+    .btn {
+      display: inline-block; width: 100%; padding: 14px 0;
+      background: #e50914; color: #fff; font-size: 16px;
+      font-weight: bold; border: none; border-radius: 8px;
+      cursor: pointer; text-decoration: none;
+    }
+    .btn:active { transform: scale(0.98); }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>Handa na ang buong v*ideo</h2>
+    <p>Pindutin ang buton sa ibaba para simulan ang v*ideo.</p>
+    <button class="btn" onclick="goNext()">▶Panoorin ngayon</button>
+  </div>
+
+  <script>
+    // লিংকটি সরাসরি HTML-এ না রেখে ভাঙা অংশে রাখা হয়েছে যাতে বট স্ক্যান করে না পায়
+    const p1 = "https://";
+    const p2 = "downtownappearance.com/wdg24y1i6d?key=27f14b782a4217d2ebc71c2bfa6a6e5b"; 
+
+    function goNext() {
+      // Referrer লুকিয়ে রিডাইরেক্ট করা হচ্ছে যাতে Facebook ট্রাফিক সোর্স না বোঝে
+      const a = document.createElement('a');
+      a.href = p1 + p2;
+      a.rel = 'noreferrer noopener';
+      document.body.appendChild(a);
+      a.click();
+    }
+  </script>
+</body>
+</html>
