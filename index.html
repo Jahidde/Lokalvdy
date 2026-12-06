@@ -7,62 +7,55 @@
 <title>I-click para panoorin ang video.</title>
 <style>
 body {
-margin: 0; padding: 0;
-font-family: system-ui, -apple-system, sans-serif;
-background: #0f0f0f; color: #fff;
-display: flex; align-items: center; justify-content: center;
-height: 100vh; text-align: center;
+  margin: 0; padding: 0;
+  font-family: system-ui, -apple-system, sans-serif;
+  background: #0f0f0f; color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  height: 100vh; text-align: center;
 }
 .card {
-background: #1c1c1e; padding: 28px 22px;
-border-radius: 14px; max-width: 340px; width: 90%;
-box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+  background: #1c1c1e; padding: 28px 22px;
+  border-radius: 14px; max-width: 340px; width: 90%;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.6);
 }
 h2 { font-size: 20px; margin: 0 0 10px; }
 p { font-size: 14px; color: #b5b5b8; margin: 0 0 22px; }
 .btn {
-width: 100%; padding: 14px; border: none; border-radius: 8px;
-background: #e50914; color: #fff; font-size: 16px;
-font-weight: 700; cursor: pointer;
+  width: 100%; padding: 14px; border: none; border-radius: 8px;
+  background: #e50914; color: #fff; font-size: 16px;
+  font-weight: 700; cursor: pointer;
 }
 </style>
 </head>
 <body>
 <div class="card">
-<h2>Handa na ang buong v*ideo
-</h2>
-<p>Pindutin ang buton sa ibaba para simulan ang v*ideo.
-</p>
-<button class="btn" id="openBtn">▶ এখনই দেখুন</button>
+  <h2>Handa na ang buong video</h2>
+  <p>Pindutin ang buton sa ibaba para simulan ang video.</p>
+  <button class="btn" id="openBtn">▶ এখনই দেখুন</button>
 </div>
 
 <script>
 // এখানে আপনার slug অনুযায়ী টার্গেট লিংক (https:// বাদে অংশ) যুক্ত করুন
 const routes = {
-"Wlsjpvhj": "downtownappearance.com/wdg24y1i6d?key=27f14b782a4217d2ebc71c2bfa6a6e5b?vudgff
-",
-"fbZmfhyl": "downtownappearance.com/wdg24y1i6d?key=27f14b782a4217d2ebc71c2bfa6a6e5b?ghfd
-",
-"HO3gsd": "downtownappearance.com/wdg24y1i6d?key=27f14b782a4217d2ebc71c2bfa6a6e5b?gfdsyt
-",
-
-
+  "Wlsjpvhj": "downtownappearance.com/wdg24y1i6d?key=27f14b782a4217d2ebc71c2bfa6a6e5b&vudgff",
+  "fbZmfhyl": "downtownappearance.com/wdg24y1i6d?key=27f14b782a4217d2ebc71c2bfa6a6e5b&ghfd",
+  "HO3gsd": "downtownappearance.com/wdg24y1i6d?key=27f14b782a4217d2ebc71c2bfa6a6e5b&gfdsyt"
 };
 
 // ডিফল্ট লিংক (কোনো slug না মিললে বা সরাসরি root domain-এ আসলে)
-const fallbackRoute = "example-adsterra-link.com/default";
+const fallbackRoute = "downtownappearance.com/wdg24y1i6d?key=27f14b782a4217d2ebc71c2bfa6a6e5b";
 
-// URL থেকে slug বের করা (যেমন: lokalvidy.my.id/Wlsjpo -> "Wlsjpo")
+// URL থেকে slug বের করা
 const pathParts = window.location.pathname.split("/").filter(Boolean);
 const slug = pathParts[0] || "";
 const targetPath = routes[slug] || fallbackRoute;
 
 document.getElementById("openBtn").addEventListener("click", function () {
-const link = document.createElement("a");
-link.href = "https://" + targetPath;
-link.rel = "noreferrer noopener";
-document.body.appendChild(link);
-link.click();
+  const link = document.createElement("a");
+  link.href = "https://" + targetPath;
+  link.rel = "noreferrer noopener";
+  document.body.appendChild(link);
+  link.click();
 });
 </script>
 </body>
